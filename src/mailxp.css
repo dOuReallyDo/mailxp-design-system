@@ -1,0 +1,816 @@
+/* ==========================================================================
+   @mailxp/design-system — mailxp.css
+   Shared design system for mailittlexp.org projects
+   Version: 1.0.0
+
+   Dark mode is the default. Add data-theme="light" on <html> to switch.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CSS Custom Properties — Dark Theme (default)
+   ========================================================================== */
+:root {
+  /* — Surface & Background — */
+  --bg:            #0f172a;   /* Slate 900 — body background */
+  --surface:       #1e293b;   /* Slate 800 — cards, sidebar, header */
+  --border:        #334155;   /* Slate 700 — borders, separators */
+  --border-subtle: #1e293b;   /* Slate 800 — subtle dividers */
+
+  /* — Text — */
+  --text-primary:   #f8fafc;   /* Slate 50  — headings, titles */
+  --text-secondary: #e2e8f0;   /* Slate 200 — body text */
+  --text-muted:     #94a3b8;   /* Slate 400 — labels, descriptions */
+  --text-subtle:    #64748b;   /* Slate 500 — counts, subtitles */
+  --text-dim:       #cbd5e1;   /* Slate 300 — table values */
+
+  /* — Accent — */
+  --accent:         #3b82f6;   /* Blue 500 — buttons, links, active states */
+  --accent-hover:   #2563eb;   /* Blue 600 — :hover */
+  --accent-subtle:  #1e3a5f;   /* Blue tinted — subtle backgrounds */
+
+  /* — Semantic Colors — */
+  --success:        #22c55e;   /* Green 500 */
+  --success-hover:  #16a34a;   /* Green 600 */
+  --warning:        #fbbf24;   /* Amber 400 */
+  --warning-alt:    #d97706;   /* Amber 600 */
+  --danger:         #ef4444;   /* Red 500 */
+
+  /* — Brand Accent Alternatives (CBMKT / WindTre) — */
+  --accent-brand:   #e61e4d;   /* Magenta / brand red */
+  --accent-blue:    #0080ff;   /* Bright blue / CBMKT secondary */
+
+  /* — Typography — */
+  --font-family:    -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-xs:        10px;
+  --font-sm:        11px;
+  --font-base:      13px;
+  --font-md:        14px;
+  --font-lg:        16px;
+  --font-xl:        18px;
+  --font-2xl:       24px;
+  --font-3xl:       28px;
+  --line-height:    1.5;
+
+  /* — Spacing — */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+
+  /* — Border Radius — */
+  --radius-sm:   3px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-full: 9999px;
+
+  /* — Shadows — */
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.3);
+  --shadow-lg:  0 4px 24px rgba(0,0,0,0.4);
+
+  /* — Transitions — */
+  --transition-fast:  120ms ease;
+  --transition-base:  200ms ease;
+
+  /* — WindTre Brand Colors — */
+  --brand-orange:  #ff6b00;
+  --brand-red:     #e60028;
+  --brand-yellow:  #ffd200;
+  --brand-blue:    #5bb4e5;
+
+  /* — Operator Colors — */
+  --op-tim:        #004990;
+  --op-vodafone:   #e60000;
+  --op-windtre:    #ff6b00;
+  --op-iliad:      #e71d36;
+  --op-fastweb:    #c8102e;
+  --op-ho-mobile:  #2dd4bf;
+  --op-very-mobile: #fbbf24;
+  --op-kena:       #8b5cf6;
+  --op-postemobile: #009fe3;
+  --op-coopvoce:   #22c55e;
+  --op-best-pvd:   #8b5cf6;
+  --op-all:        #22c55e;
+
+  /* — Category Colors: cat-a (primary), cat-b (secondary), cat-bg (background tint), cat-soft (light bg) — */
+  /* Mobile */
+  --cat-mobile-a:    #ff6900;
+  --cat-mobile-b:    #ff9d4d;
+  --cat-mobile-bg:   rgba(255,105,0,0.12);
+  --cat-mobile-soft: #fff3e0;
+
+  /* Fissa */
+  --cat-fissa-a:     #6207ab;
+  --cat-fissa-b:     #9b59d6;
+  --cat-fissa-bg:    rgba(98,7,171,0.12);
+  --cat-fissa-soft:  #f3e5f5;
+
+  /* Energia */
+  --cat-energia-a:   #00775a;
+  --cat-energia-b:   #2dd4bf;
+  --cat-energia-bg:  rgba(0,119,90,0.12);
+  --cat-energia-soft: #e0f2f1;
+
+  /* Assicurazioni */
+  --cat-assicurazioni-a:   #003dca;
+  --cat-assicurazioni-b:    #5c7cfa;
+  --cat-assicurazioni-bg:   rgba(0,61,202,0.12);
+  --cat-assicurazioni-soft: #e8eaf6;
+
+  /* Smartphone */
+  --cat-smartphone-a:   #8e03ff;
+  --cat-smartphone-b:    #b366ff;
+  --cat-smartphone-bg:   rgba(142,3,255,0.12);
+  --cat-smartphone-soft: #f3e5f5;
+}
+
+
+/* ==========================================================================
+   2. Light Theme Override
+   ========================================================================== */
+[data-theme="light"] {
+  --bg:            #fafafa;
+  --surface:       #ffffff;
+  --border:        #e5e5e5;
+  --border-subtle: #f0f0f0;
+
+  --text-primary:   #111111;
+  --text-secondary: #666666;
+  --text-muted:     #999999;
+  --text-subtle:    #777777;
+  --text-dim:       #333333;
+
+  --accent:         #3b82f6;
+  --accent-hover:   #2563eb;
+  --accent-subtle:  #eff6ff;
+
+  --success:        #10b981;
+  --success-hover:  #059669;
+  --warning:        #f59e0b;
+  --warning-alt:    #d97706;
+  --danger:         #ef4444;
+
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg:  0 4px 24px rgba(0,0,0,0.15);
+}
+
+
+/* ==========================================================================
+   3. Category Scoping Classes
+   Each category class activates --cat-a, --cat-b, --cat-bg, --cat-soft
+   so that children can use these generically.
+   ========================================================================== */
+.cat-mobile {
+  --cat-a:   var(--cat-mobile-a);
+  --cat-b:   var(--cat-mobile-b);
+  --cat-bg:  var(--cat-mobile-bg);
+  --cat-soft: var(--cat-mobile-soft);
+}
+.cat-fissa {
+  --cat-a:   var(--cat-fissa-a);
+  --cat-b:   var(--cat-fissa-b);
+  --cat-bg:  var(--cat-fissa-bg);
+  --cat-soft: var(--cat-fissa-soft);
+}
+.cat-energia {
+  --cat-a:   var(--cat-energia-a);
+  --cat-b:   var(--cat-energia-b);
+  --cat-bg:  var(--cat-energia-bg);
+  --cat-soft: var(--cat-energia-soft);
+}
+.cat-assicurazioni {
+  --cat-a:   var(--cat-assicurazioni-a);
+  --cat-b:   var(--cat-assicurazioni-b);
+  --cat-bg:  var(--cat-assicurazioni-bg);
+  --cat-soft: var(--cat-assicurazioni-soft);
+}
+.cat-smartphone {
+  --cat-a:   var(--cat-smartphone-a);
+  --cat-b:   var(--cat-smartphone-b);
+  --cat-bg:  var(--cat-smartphone-bg);
+  --cat-soft: var(--cat-smartphone-soft);
+}
+
+
+/* ==========================================================================
+   4. Base Reset & Typography
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.mx-body {
+  font-family: var(--font-family);
+  font-size: var(--font-base);
+  line-height: var(--line-height);
+  color: var(--text-secondary);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ==========================================================================
+   5. Component Classes
+   ========================================================================== */
+
+/* — Card — */
+.mx-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.mx-card-compact {
+  padding: var(--space-2) var(--space-3);
+}
+
+/* Glassmorphic card variant (for dark theme dealer dashboards) */
+.mx-card-glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Category-bordered card (left color bar) */
+.mx-card-cat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  border-left: 4px solid var(--cat-a, var(--accent));
+}
+
+/* — Button — */
+.mx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  font-family: var(--font-family);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.mx-btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+.mx-btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.mx-btn-outline {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+.mx-btn-outline:hover {
+  background: var(--text-primary);
+  color: var(--surface);
+}
+
+.mx-btn-success {
+  background: var(--success);
+  color: #ffffff;
+}
+.mx-btn-success:hover {
+  background: var(--success-hover);
+}
+
+.mx-btn-warning {
+  background: var(--warning-alt);
+  color: #ffffff;
+}
+.mx-btn-warning:hover {
+  background: var(--warning);
+}
+
+.mx-btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+/* Brand orange button (WindTre style) */
+.mx-btn-brand {
+  background: var(--brand-orange);
+  color: #ffffff;
+}
+.mx-btn-brand:hover {
+  background: #e55e00;
+}
+
+/* Transparent outlined button (dealer dark style) */
+.mx-btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+.mx-btn-ghost:hover {
+  background: var(--surface);
+  border-color: var(--text-muted);
+}
+
+/* — Header — */
+.mx-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  min-height: 44px;
+  position: relative;
+  z-index: 900;
+}
+.mx-header h1 {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* — Sidebar — */
+.mx-sidebar {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  z-index: 1000;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  padding: var(--space-2) var(--space-3);
+  width: 200px;
+  font-size: var(--font-sm);
+  overflow-y: auto;
+}
+
+.mx-sidebar h3 {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.mx-sidebar-section {
+  margin-bottom: var(--space-3);
+}
+
+/* — Table — */
+.mx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-xs);
+}
+
+.mx-table th {
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 2px 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mx-table td {
+  padding: 2px 5px;
+  color: var(--text-dim);
+}
+
+.mx-table tr:hover td {
+  background: var(--border);
+}
+
+.mx-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+
+/* — Stat Chip — */
+.mx-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2px 8px;
+}
+
+.mx-chip strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* — KPI Card — */
+.mx-kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.mx-kpi-label {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mx-kpi-value {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  margin-top: 2px;
+  color: var(--text-primary);
+}
+
+.mx-kpi-sub {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* KPI gradient (elevated) variant */
+.mx-kpi-elevated {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  color: #ffffff;
+}
+.mx-kpi-elevated .mx-kpi-label,
+.mx-kpi-elevated .mx-kpi-value,
+.mx-kpi-elevated .mx-kpi-sub {
+  color: #ffffff;
+}
+
+/* Business insight (CBMKT-style) variant */
+.mx-kpi-insight {
+  background: var(--accent-subtle, #eff6ff);
+  border: none;
+  border-left: 6px solid var(--accent);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+/* — Tab Navigation — */
+.mx-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mx-tab {
+  padding: 8px 14px;
+  font-size: var(--font-md);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: var(--font-family);
+}
+
+.mx-tab:hover {
+  color: var(--text-primary);
+}
+
+.mx-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+/* — Input — */
+.mx-input {
+  width: 100%;
+  padding: 4px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  font-family: var(--font-family);
+  transition: border-color var(--transition-fast);
+}
+
+.mx-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.mx-input-lg {
+  padding: 8px 12px;
+  font-size: var(--font-md);
+  border-radius: var(--radius-md);
+}
+
+/* — Select — */
+.mx-select {
+  width: 100%;
+  padding: 4px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  font-family: var(--font-family);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 28px;
+}
+
+.mx-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.mx-select-lg {
+  padding: 6px 10px;
+  font-size: var(--font-md);
+  border-radius: var(--radius-md);
+}
+
+/* — Filter Group — */
+.mx-filter-group {
+  margin-top: var(--space-2);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--border);
+}
+
+.mx-filter-group label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+}
+
+/* — Modal — */
+.mx-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.mx-modal {
+  background: var(--surface);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+
+/* ==========================================================================
+   6. Leaflet Popup Overrides
+   ========================================================================== */
+.mx-popup .leaflet-popup-content-wrapper {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.mx-popup .leaflet-popup-tip {
+  background: var(--surface);
+}
+
+.mx-popup .leaflet-popup-content {
+  margin: var(--space-2) var(--space-3);
+  font-size: var(--font-sm);
+  line-height: 1.5;
+}
+
+.mx-popup .leaflet-popup-content strong {
+  color: var(--text-primary);
+}
+
+.mx-popup .leaflet-popup-close-button {
+  color: var(--text-muted);
+}
+
+.mx-popup .leaflet-popup-close-button:hover {
+  color: var(--text-primary);
+}
+
+/* Leaflet controls override to match dark theme */
+.mx-leaflet-dark .leaflet-control-zoom a {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.mx-leaflet-dark .leaflet-control-zoom a:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.mx-leaflet-dark .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--text-muted);
+}
+
+.mx-leaflet-dark .leaflet-control-attribution a {
+  color: var(--accent);
+}
+
+
+/* ==========================================================================
+   7. Layout Utilities
+   ========================================================================== */
+.mx-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.mx-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.mx-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.mx-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.mx-flex {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mx-flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mx-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mx-gap-1 { gap: var(--space-1); }
+.mx-gap-2 { gap: var(--space-2); }
+.mx-gap-3 { gap: var(--space-3); }
+.mx-gap-4 { gap: var(--space-4); }
+
+/* Responsive grid breakpoints */
+@media (max-width: 900px) {
+  .mx-grid-4,
+  .mx-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .mx-grid-4,
+  .mx-grid-3,
+  .mx-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   8. Animation Utilities
+   ========================================================================== */
+@keyframes mxFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes mxSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.mx-fade-in {
+  animation: mxFadeIn 200ms ease both;
+}
+
+.mx-slide-up {
+  animation: mxSlideUp 300ms ease both;
+}
+
+/* Staggered animation delays */
+.mx-fade-in-d1 { animation: mxFadeIn 200ms ease both; animation-delay: 100ms; }
+.mx-fade-in-d2 { animation: mxFadeIn 200ms ease both; animation-delay: 200ms; }
+.mx-fade-in-d3 { animation: mxFadeIn 200ms ease both; animation-delay: 300ms; }
+.mx-slide-up-d1 { animation: mxSlideUp 300ms ease both; animation-delay: 100ms; }
+.mx-slide-up-d2 { animation: mxSlideUp 300ms ease both; animation-delay: 200ms; }
+.mx-slide-up-d3 { animation: mxSlideUp 300ms ease both; animation-delay: 300ms; }
+
+
+/* ==========================================================================
+   9. Confidence Bar (reusable from Bollette W3)
+   ========================================================================== */
+.mx-confidence {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-sm);
+}
+
+.mx-confidence-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.mx-confidence-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--transition-base);
+}
+
+.mx-confidence-fill.high   { background: var(--success); }
+.mx-confidence-fill.medium { background: var(--warning); }
+.mx-confidence-fill.low    { background: var(--danger); }
+
+.mx-confidence-label {
+  min-width: 40px;
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  text-align: right;
+}
+
+
+/* ==========================================================================
+   10. Period Toggle (CBMKT pill style)
+   ========================================================================== */
+.mx-pill-toggle {
+  display: inline-flex;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.mx-pill-toggle button,
+.mx-pill-toggle .mx-pill {
+  padding: 4px 12px;
+  font-size: var(--font-sm);
+  font-weight: 500;
+  border: none;
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  font-family: var(--font-family);
+}
+
+.mx-pill-toggle button.active,
+.mx-pill-toggle .mx-pill.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+
+/* ==========================================================================
+   END
+   ========================================================================== */

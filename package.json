@@ -1,0 +1,26 @@
+{
+  "name": "@mailxp/design-system",
+  "version": "1.0.0",
+  "description": "Shared design system for mailittlexp.org projects — CSS tokens, component classes, and JS theme mirror",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src/mailxp.css"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mailxp",
+    "mailittlexp",
+    "design-system",
+    "css",
+    "theme"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
